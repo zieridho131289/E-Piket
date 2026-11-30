@@ -1,0 +1,348 @@
+{
+  "entities": {
+    "PublicBranding": {
+      "title": "PublicBranding",
+      "description": "Public school branding displayed on the login gate without personal PII.",
+      "type": "object",
+      "properties": {
+        "namaSekolah": { "type": "string", "maxLength": 150, "minLength": 2 },
+        "npsn": { "type": "string", "maxLength": 30 },
+        "jenjang": { "type": "string", "enum": ["SD", "SMP", "SMA"] },
+        "alamat": { "type": "string", "maxLength": 300 },
+        "logoUrl": { "type": "string", "maxLength": 300000 },
+        "backgroundUrl": { "type": "string", "maxLength": 450000 },
+        "tahunAjaran": { "type": "string", "maxLength": 30 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["namaSekolah", "jenjang", "updatedAt"]
+    },
+    "SchoolProfile": {
+      "title": "SchoolProfile",
+      "description": "Full institutional identity, contacts, principal info, and cloud integration settings.",
+      "type": "object",
+      "properties": {
+        "namaSekolah": { "type": "string", "maxLength": 150, "minLength": 2 },
+        "npsn": { "type": "string", "maxLength": 30 },
+        "jenjang": { "type": "string", "enum": ["SD", "SMP", "SMA"] },
+        "alamat": { "type": "string", "maxLength": 300 },
+        "kelurahan": { "type": "string", "maxLength": 100 },
+        "kecamatan": { "type": "string", "maxLength": 100 },
+        "kotaKabupaten": { "type": "string", "maxLength": 100 },
+        "provinsi": { "type": "string", "maxLength": 100 },
+        "kodePos": { "type": "string", "maxLength": 20 },
+        "telepon": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 120 },
+        "website": { "type": "string", "maxLength": 200 },
+        "kepalaSekolah": { "type": "string", "maxLength": 150 },
+        "nipKepalaSekolah": { "type": "string", "maxLength": 40 },
+        "logoUrl": { "type": "string", "maxLength": 300000 },
+        "backgroundUrl": { "type": "string", "maxLength": 450000 },
+        "akreditasi": { "type": "string", "maxLength": 40 },
+        "tahunAjaran": { "type": "string", "maxLength": 30 },
+        "spreadsheetId": { "type": "string", "maxLength": 128 },
+        "driveFolderId": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["namaSekolah", "npsn", "jenjang", "kepalaSekolah", "updatedAt"]
+    },
+    "AuthorizedUser": {
+      "title": "AuthorizedUser",
+      "description": "Email-keyed authorization record created by Superadmin for RBAC verification.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 150 },
+        "nama": { "type": "string", "maxLength": 150 },
+        "nip": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["SUPERADMIN", "ADMIN", "GURU_PIKET"] },
+        "status": { "type": "string", "enum": ["AKTIF", "NONAKTIF"] },
+        "accountId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "nama", "role", "status", "accountId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "User account managed by Superadmin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 150 },
+        "nama": { "type": "string", "maxLength": 150 },
+        "nip": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["SUPERADMIN", "ADMIN", "GURU_PIKET"] },
+        "status": { "type": "string", "enum": ["AKTIF", "NONAKTIF"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email", "nama", "role", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Guru": {
+      "title": "Guru",
+      "description": "Teacher master record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nip": { "type": "string", "maxLength": 40 },
+        "nama": { "type": "string", "maxLength": 150 },
+        "gelar": { "type": "string", "maxLength": 50 },
+        "email": { "type": "string", "maxLength": 150 },
+        "noHp": { "type": "string", "maxLength": 30 },
+        "mataPelajaran": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["SUPERADMIN", "ADMIN", "GURU_PIKET"] },
+        "isPiket": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["AKTIF", "NONAKTIF"] },
+        "jenjang": { "type": "string", "enum": ["SD", "SMP", "SMA"] },
+        "schoolId": { "type": "string", "maxLength": 64 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nip", "nama", "mataPelajaran", "role", "isPiket", "status", "schoolId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Kelas": {
+      "title": "Kelas",
+      "description": "Classroom master record for SD, SMP, or SMA.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kode": { "type": "string", "maxLength": 30 },
+        "namaKelas": { "type": "string", "maxLength": 80 },
+        "tingkat": { "type": "string", "maxLength": 10 },
+        "jenjang": { "type": "string", "enum": ["SD", "SMP", "SMA"] },
+        "waliKelas": { "type": "string", "maxLength": 150 },
+        "jumlahSiswa": { "type": "number" },
+        "ruangan": { "type": "string", "maxLength": 40 },
+        "schoolId": { "type": "string", "maxLength": 64 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "kode", "namaKelas", "tingkat", "jenjang", "schoolId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Siswa": {
+      "title": "Siswa",
+      "description": "Student master record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nisn": { "type": "string", "maxLength": 30 },
+        "nis": { "type": "string", "maxLength": 30 },
+        "nama": { "type": "string", "maxLength": 150 },
+        "kelasId": { "type": "string", "maxLength": 128 },
+        "namaKelas": { "type": "string", "maxLength": 80 },
+        "jenjang": { "type": "string", "enum": ["SD", "SMP", "SMA"] },
+        "jenisKelamin": { "type": "string", "enum": ["L", "P"] },
+        "namaOrtu": { "type": "string", "maxLength": 150 },
+        "noHpOrtu": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["AKTIF", "PINDAH", "LULUS"] },
+        "schoolId": { "type": "string", "maxLength": 64 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nisn", "nama", "kelasId", "namaKelas", "jenisKelamin", "status", "schoolId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "JadwalPiket": {
+      "title": "JadwalPiket",
+      "description": "Daily duty schedule assignment.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hari": { "type": "string", "enum": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"] },
+        "guruId": { "type": "string", "maxLength": 128 },
+        "namaGuru": { "type": "string", "maxLength": 150 },
+        "nipGuru": { "type": "string", "maxLength": 40 },
+        "noHpGuru": { "type": "string", "maxLength": 30 },
+        "isKetua": { "type": "boolean" },
+        "jamTugas": { "type": "string", "maxLength": 50 },
+        "posPiket": { "type": "string", "maxLength": 120 },
+        "jenjang": { "type": "string", "enum": ["SD", "SMP", "SMA"] },
+        "schoolId": { "type": "string", "maxLength": 64 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "hari", "guruId", "namaGuru", "isKetua", "jamTugas", "posPiket", "schoolId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AbsensiSiswa": {
+      "title": "AbsensiSiswa",
+      "description": "Daily student absence and tardiness log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tanggal": { "type": "string", "maxLength": 20 },
+        "jamCatat": { "type": "string", "maxLength": 20 },
+        "siswaId": { "type": "string", "maxLength": 128 },
+        "namaSiswa": { "type": "string", "maxLength": 150 },
+        "nisn": { "type": "string", "maxLength": 30 },
+        "kelasId": { "type": "string", "maxLength": 128 },
+        "namaKelas": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["SAKIT", "IZIN", "ALPA", "TERLAMBAT"] },
+        "alasan": { "type": "string", "maxLength": 500 },
+        "jamTerlambat": { "type": "string", "maxLength": 50 },
+        "notifiedOrtu": { "type": "boolean" },
+        "guruPiketId": { "type": "string", "maxLength": 128 },
+        "namaGuruPiket": { "type": "string", "maxLength": 150 },
+        "schoolId": { "type": "string", "maxLength": 64 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tanggal", "jamCatat", "siswaId", "namaSiswa", "kelasId", "namaKelas", "status", "alasan", "notifiedOrtu", "guruPiketId", "namaGuruPiket", "schoolId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PelanggaranSiswa": {
+      "title": "PelanggaranSiswa",
+      "description": "Student discipline and violation log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tanggal": { "type": "string", "maxLength": 20 },
+        "jamCatat": { "type": "string", "maxLength": 20 },
+        "siswaId": { "type": "string", "maxLength": 128 },
+        "namaSiswa": { "type": "string", "maxLength": 150 },
+        "kelasId": { "type": "string", "maxLength": 128 },
+        "namaKelas": { "type": "string", "maxLength": 80 },
+        "kategori": { "type": "string", "maxLength": 60 },
+        "tingkat": { "type": "string", "enum": ["RINGAN", "SEDANG", "BERAT"] },
+        "deskripsi": { "type": "string", "maxLength": 1000 },
+        "tindakanGuruPiket": { "type": "string", "maxLength": 500 },
+        "poinPelanggaran": { "type": "number" },
+        "statusPenanganan": { "type": "string", "enum": ["Selesai", "Proses BK", "Panggilan Ortu"] },
+        "guruPiketId": { "type": "string", "maxLength": 128 },
+        "namaGuruPiket": { "type": "string", "maxLength": 150 },
+        "schoolId": { "type": "string", "maxLength": 64 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tanggal", "jamCatat", "siswaId", "namaSiswa", "kelasId", "namaKelas", "kategori", "tingkat", "deskripsi", "tindakanGuruPiket", "poinPelanggaran", "statusPenanganan", "guruPiketId", "namaGuruPiket", "schoolId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "BukuTamu": {
+      "title": "BukuTamu",
+      "description": "Digital school visitor log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tanggal": { "type": "string", "maxLength": 20 },
+        "jamMasuk": { "type": "string", "maxLength": 20 },
+        "jamKeluar": { "type": "string", "maxLength": 20 },
+        "namaTamu": { "type": "string", "maxLength": 150 },
+        "instansi": { "type": "string", "maxLength": 150 },
+        "noHp": { "type": "string", "maxLength": 30 },
+        "keperluan": { "type": "string", "maxLength": 500 },
+        "bertemuDengan": { "type": "string", "maxLength": 150 },
+        "nomorKartuVisitor": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["Bertamu", "Selesai"] },
+        "guruPiketId": { "type": "string", "maxLength": 128 },
+        "namaGuruPiket": { "type": "string", "maxLength": 150 },
+        "schoolId": { "type": "string", "maxLength": 64 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tanggal", "jamMasuk", "namaTamu", "instansi", "keperluan", "bertemuDengan", "status", "guruPiketId", "namaGuruPiket", "schoolId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "GuruAbsen": {
+      "title": "GuruAbsen",
+      "description": "Absent teacher and substitute assignment record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tanggal": { "type": "string", "maxLength": 20 },
+        "guruId": { "type": "string", "maxLength": 128 },
+        "namaGuru": { "type": "string", "maxLength": 150 },
+        "mataPelajaran": { "type": "string", "maxLength": 120 },
+        "kelasId": { "type": "string", "maxLength": 128 },
+        "namaKelas": { "type": "string", "maxLength": 80 },
+        "jamKe": { "type": "string", "maxLength": 60 },
+        "alasan": { "type": "string", "enum": ["Sakit", "Izin Dinas", "Cuti", "Tanpa Keterangan"] },
+        "guruPenggantiId": { "type": "string", "maxLength": 128 },
+        "namaGuruPengganti": { "type": "string", "maxLength": 150 },
+        "tugasDiberikan": { "type": "string", "maxLength": 1000 },
+        "statusTugas": { "type": "string", "enum": ["Menunggu", "Didampingi", "Selesai"] },
+        "guruPiketId": { "type": "string", "maxLength": 128 },
+        "namaGuruPiket": { "type": "string", "maxLength": 150 },
+        "schoolId": { "type": "string", "maxLength": 64 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tanggal", "guruId", "namaGuru", "mataPelajaran", "kelasId", "namaKelas", "jamKe", "alasan", "tugasDiberikan", "statusTugas", "guruPiketId", "namaGuruPiket", "schoolId", "createdBy", "createdAt", "updatedAt"]
+    },
+    "LogAktivitas": {
+      "title": "LogAktivitas",
+      "description": "Audit log of duty actions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "timestamp": { "type": "string", "maxLength": 40 },
+        "pengguna": { "type": "string", "maxLength": 150 },
+        "role": { "type": "string", "maxLength": 40 },
+        "aksi": { "type": "string", "maxLength": 120 },
+        "modul": { "type": "string", "maxLength": 80 },
+        "detail": { "type": "string", "maxLength": 500 },
+        "schoolId": { "type": "string", "maxLength": 64 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "timestamp", "pengguna", "role", "aksi", "modul", "detail", "schoolId", "createdBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/settings/public_branding": {
+      "schema": { "$ref": "#/entities/PublicBranding" },
+      "description": "Public school branding for login gate."
+    },
+    "/settings/school_profile": {
+      "schema": { "$ref": "#/entities/SchoolProfile" },
+      "description": "Full school identity and integration settings."
+    },
+    "/authorized_users/{emailKey}": {
+      "schema": { "$ref": "#/entities/AuthorizedUser" },
+      "description": "Email-keyed authorization index for RBAC."
+    },
+    "/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Accounts provisioned by Superadmin."
+    },
+    "/guru/{guruId}": {
+      "schema": { "$ref": "#/entities/Guru" },
+      "description": "Teachers master data."
+    },
+    "/kelas/{kelasId}": {
+      "schema": { "$ref": "#/entities/Kelas" },
+      "description": "Classes master data for SD/SMP/SMA."
+    },
+    "/siswa/{siswaId}": {
+      "schema": { "$ref": "#/entities/Siswa" },
+      "description": "Students master data."
+    },
+    "/jadwal_piket/{jadwalId}": {
+      "schema": { "$ref": "#/entities/JadwalPiket" },
+      "description": "Duty teacher schedules."
+    },
+    "/absensi_siswa/{absensiId}": {
+      "schema": { "$ref": "#/entities/AbsensiSiswa" },
+      "description": "Daily student attendance records."
+    },
+    "/pelanggaran_siswa/{pelanggaranId}": {
+      "schema": { "$ref": "#/entities/PelanggaranSiswa" },
+      "description": "Daily student violation records."
+    },
+    "/buku_tamu/{tamuId}": {
+      "schema": { "$ref": "#/entities/BukuTamu" },
+      "description": "Digital visitor book records."
+    },
+    "/guru_absen/{guruAbsenId}": {
+      "schema": { "$ref": "#/entities/GuruAbsen" },
+      "description": "Absent teacher and substitute records."
+    },
+    "/logs/{logId}": {
+      "schema": { "$ref": "#/entities/LogAktivitas" },
+      "description": "Activity audit logs."
+    }
+  }
+}

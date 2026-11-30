@@ -1,0 +1,6 @@
+{
+  "name": "Administrasi Guru Piket Sekolah",
+  "description": "Sistem informasi digitalisasi jurnal piket guru, absensi siswa, catatan pelanggaran, buku tamu, tugas guru pengganti, dan rekap laporan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
